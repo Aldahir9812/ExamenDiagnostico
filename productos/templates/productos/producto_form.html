@@ -1,0 +1,29 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}Formulario de producto{% endblock %}
+
+{% block content %}
+<div class="glass-card p-4 p-lg-5 mx-auto" style="max-width: 860px;">
+    <h2 class="h3 fw-bold mb-1">{% if object %}Editar producto{% else %}Registrar producto{% endif %}</h2>
+    <p class="text-muted mb-4">Completa los datos del producto en la base de datos tienda.</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="row g-3">
+            {% for field in form %}
+                <div class="col-12 {% if field.name != 'descripcion' %}col-md-6{% endif %}">
+                    <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+            <button type="submit" class="btn btn-accent btn-lg">Guardar</button>
+            <a href="{% url 'producto_list' %}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'productos/base.html' %}
+
+{% block title %}Detalle de producto{% endblock %}
+
+{% block content %}
+<div class="glass-card p-4 p-lg-5 mx-auto" style="max-width: 920px;">
+    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="h3 fw-bold mb-1">{{ producto.nombre }}</h2>
+            <p class="text-muted mb-0">Información completa del producto.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{% url 'producto_update' producto.pk %}" class="btn btn-outline-primary">Editar</a>
+            <a href="{% url 'producto_delete' producto.pk %}" class="btn btn-outline-danger">Eliminar</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-7">
+            <div class="p-4 bg-white rounded-4 border h-100">
+                <h3 class="h5">Descripción</h3>
+                <p class="mb-0">{{ producto.descripcion }}</p>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="p-4 bg-white rounded-4 border h-100">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3"><strong>Precio:</strong> ${{ producto.precio }}</li>
+                    <li class="mb-3"><strong>Stock:</strong> {{ producto.stock }}</li>
+                    <li class="mb-3"><strong>Creado:</strong> {{ producto.fecha_creacion|date:"d/m/Y H:i" }}</li>
+                    <li><strong>Actualizado:</strong> {{ producto.fecha_actualizacion|date:"d/m/Y H:i" }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'producto_list' %}" class="btn btn-accent">Volver al listado</a>
+    </div>
+</div>
+{% endblock %}
